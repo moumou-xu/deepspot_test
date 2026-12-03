@@ -27,7 +27,7 @@ The preprint is available [here](https://www.medrxiv.org/content/10.1101/2025.02
 
 ### NEW version (May 2025)
   - DeepCell for spatial transcriptomics at **single-cell** resolution
-  - [new tutorials](example_notebook/)
+  - [new tutorials](scripts/notebooks/)
   - change in the module structure
       - `from deepspot.spot import DeepSpot`
       - `from deepspot.cell import DeepCell`
@@ -43,7 +43,7 @@ The preprint is available [here](https://www.medrxiv.org/content/10.1101/2025.02
 
 We introduce DeepSpot, a novel deep-learning model that predicts spatial transcriptomics from H&E images. DeepSpot employs a deep-set neural network to model spots as bags of sub-spots and integrates multi-level tissue details and spatial context. This integration, supported by the robust pre-trained H&E models, significantly enhances the accuracy and granularity of gene predictions from H&E images.
 
-![deepspot](/figures/figure_2.png)
+![deepspot](docs/figures/figure_2.png)
 
 **Fig.: DeepSpot leverages pathology foundation models and spatial tissue context.**
 **Workflow of DeepSpot**: H&E slides are first divided into tiles, each corresponding to a spot. For each spot, we create a bag of sub-spots by dividing it into sub-tiles that capture the local morphology, and a bag of neighboring spots to represent the global context. A pretrained pathology model extracts tile features, which are input to the model. The concatenated representations are then fed into the gene head predictor, ρgene, to predict spatial gene expression.
@@ -73,15 +73,15 @@ python -m ipykernel install --user --name deepspot --display-name "deepspot"
 Please take a look at our notebook collection to get started with DeepSpot for Visium or the adapted version of DeepSpot - DeepCell, for Xenium. We provide a small toy examples.
 
 **DeepSpot** for spatial transcriptomics at **spot** resolution:
-  - [Spatial transcriptomics data preprocessing spot level resolution](example_notebook/Visium_spot_example/GettingStartedWithDeepSpot_1_preprocessing.ipynb)
-  - [DeepSpot training](example_notebook/Visium_spot_example/GettingStartedWithDeepSpot_2_training.ipynb)
-  - [DeepSpot inference](example_notebook/Visium_spot_example/GettingStartedWithDeepSpot_3_inference.ipynb)
-  - [DeepSpot inference with pretrained model](example_notebook/Visium_spot_example/GettingStartedWithDeepSpot_3.1_inference_pretrained_models.ipynb)
+  - [Spatial transcriptomics data preprocessing spot level resolution](scripts/notebooks/Visium_spot_example/GettingStartedWithDeepSpot_1_preprocessing.ipynb)
+  - [DeepSpot training](scripts/notebooks/Visium_spot_example/GettingStartedWithDeepSpot_2_training.ipynb)
+  - [DeepSpot inference](scripts/notebooks/Visium_spot_example/GettingStartedWithDeepSpot_3_inference.ipynb)
+  - [DeepSpot inference with pretrained model](scripts/notebooks/Visium_spot_example/GettingStartedWithDeepSpot_3.1_inference_pretrained_models.ipynb)
 
 **DeepCell** for spatial transcriptomics at **single-cell** resolution:
-  - [Spatial transcriptomics data preprocessing single-cell level resolution](example_notebook/Xenium_single-cell_example/GettingStartedWithDeepCell_1_preprocessing.ipynb)
-  - [DeepCell training](example_notebook/Xenium_single-cell_example/GettingStartedWithDeepCell_2_training.ipynb)
-  - [DeepCell inference](example_notebook/Xenium_single-cell_example/GettingStartedWithDeepCell_3_inference.ipynb)
+  - [Spatial transcriptomics data preprocessing single-cell level resolution](scripts/notebooks/Xenium_single-cell_example/GettingStartedWithDeepCell_1_preprocessing.ipynb)
+  - [DeepCell training](scripts/notebooks/Xenium_single-cell_example/GettingStartedWithDeepCell_2_training.ipynb)
+  - [DeepCell inference](scripts/notebooks/Xenium_single-cell_example/GettingStartedWithDeepCell_3_inference.ipynb)
 
 ## Pretrained DeepSpot weights
 
@@ -158,7 +158,7 @@ sq.pl.spatial_scatter(adata,
                       color=["SOX10", "CD37", "COL1A1", "predicted_label"],
                       size=20, img_alpha=0.8, ncols=2)
 ```
-![example](/figures/tcga_example.png)
+![example](docs/figures/tcga_example.png)
 
 ### Download the entire TCGA digital spatial transcriptomics dataset
 

@@ -28,6 +28,7 @@ dependencies = [
     "transformers",
     "huggingface_hub",
     "pyvips",            # needs libvips; conda install conda-forge::pyvips brings both
+    "ipykernel>=6.31.0",
 ]
 authors = [
     {name = "Kalin Nonchev"},
@@ -73,4 +74,5 @@ Documentation = "https://github.com/ratschlab/DeepSpot#getting-started"
 "Pretrained Models" = "https://zenodo.org/records/15322099"
 
 [tool.setuptools.packages.find]
+where = ["model"]
 include = ["deepspot*"]

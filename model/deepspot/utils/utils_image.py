@@ -49,7 +49,7 @@ def get_morphology_model_and_preprocess(model_name, device, model_path=None):
             init_values=1e-5,
             num_classes=0,
             dynamic_img_size=True)
-        morphology_model.load_state_dict(torch.load(model_path, map_location=device), strict=True)
+        morphology_model.load_state_dict(torch.load(model_path, map_location="cpu", weights_only=True), strict=True)
         morphology_model.eval()
 
         preprocess = transforms.Compose(
@@ -402,7 +402,8 @@ def predict_spot_spatial_transcriptomics_from_image_path(image_path,
                                                          device,
                                                          super_resolution=False,
                                                          return_std=False,
-                                                         neighbor_radius=1):
+                                                         neighbor_radius=1,
+                                                         batch_tiles=None):
     """Predict the expression of every spot of ``adata`` from the slide image.
 
     ``model_expression`` gets, per spot, the embeddings of the spot tile, of its
@@ -433,7 +434,7 @@ def predict_spot_spatial_transcriptomics_from_image_path(image_path,
     masks_padding = getattr(model_expression, "mask_padded_neighbors", False)
     isolated = [] if masks_padding else [i for i, positions in enumerate(neighbors) if len(positions) == 0]
     n_subspot_tiles = 1 if super_resolution else int(np.sqrt(n_mini_tiles)) ** 2
-    batch_tiles = predict_batch_tiles(device)
+    batch_tiles = predict_batch_tiles(device) if batch_tiles is None else batch_tiles
 
     counts = std_counts = None
     with torch.autocast(device_type="cuda", dtype=torch.float16):

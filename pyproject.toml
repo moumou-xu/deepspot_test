@@ -9,7 +9,7 @@ description = "DeepSpot: Deep learning model for predicting spatial transcriptom
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.9"
-# Runtime dependencies (lower bounds only where the code needs them); the pinned, tested environment is environment.yaml.
+# Runtime dependencies (lower bounds only where the code needs them); the pinned environment is configs/environment.yaml.
 dependencies = [
     "torch>=2.0",
     "torchvision",
@@ -20,6 +20,7 @@ dependencies = [
     "scikit-learn",
     "anndata",
     "h5py",
+    "filelock",
     "scanpy>=1.10",      # leiden(flavor="igraph")
     "igraph>=0.10",      # needed by scanpy's igraph flavor
     "matplotlib",

@@ -1,0 +1,50 @@
+{
+  "dataset": "visium_breast_v1",
+  "encoder": "uni",
+  "seed": 42,
+  "target_genes": 785,
+  "data_dir": "data/her2st",
+  "visium_breast_v1": {
+    "data_dir": "data/visium_breast_v1",
+    "sample_prefix": "Visium_Human_Breast_Cancer",
+    "min_gene_detection_fraction": 0.1,
+    "test_fraction": 0.2
+  },
+  "encoders": {
+    "inception": {
+      "feature_batch_size": 8,
+      "prepared_dir": "runs/her2st_prepared",
+      "model_dir": "runs/her2st_train",
+      "inference_batch_tiles": null,
+      "visium_breast_v1": {
+        "prepared_dir": "runs/visium_breast_v1_prepared",
+        "model_dir": "runs/visium_breast_v1_train"
+      }
+    },
+    "uni": {
+      "weights_path": "model/weights/uni/pytorch_model.bin",
+      "feature_batch_size": 1,
+      "prepared_dir": "runs/her2st_uni_prepared",
+      "model_dir": "runs/her2st_uni_train",
+      "inference_batch_tiles": 10,
+      "visium_breast_v1": {
+        "prepared_dir": "runs/visium_breast_v1_uni_prepared",
+        "model_dir": "runs/visium_breast_v1_uni_train"
+      }
+    }
+  },
+  "epochs": 30,
+  "batch_size": 64,
+  "evaluate_each_epoch": true,
+  "model": {
+    "lr": 0.0001,
+    "weight_decay": 0.000001,
+    "loss_func": "mse",
+    "p": 0.3,
+    "n_ensemble": 10
+  },
+  "predict": {
+    "spot_diameter_px": null,
+    "spot_spacing_px": null
+  }
+}

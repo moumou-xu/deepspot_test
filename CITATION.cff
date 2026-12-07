@@ -1,3 +1,4 @@
+引用说明
 cff-version: 1.2.0
 title: "DeepSpot: Leveraging Spatial Context for Enhanced Spatial Transcriptomics Prediction from H&E Images"
 message: "If you use DeepSpot, please cite it using the metadata from this file."
